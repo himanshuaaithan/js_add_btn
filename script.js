@@ -1,20 +1,19 @@
-let istatus = document.querySelector("h3");
+let btn = document.querySelector(".card button");
+let h2 = document.querySelector("h2");
+let num = 0;
 
-let addbtn = document.querySelector("#add");
 
-var check = 0
-
-addbtn.addEventListener("click", function () {
-    if (check == 0) {
-        istatus.innerHTML = "friends"
-        istatus.style.color = "green"
-        addbtn.innerHTML = "remove friend"
-        check = 1
-    } else {
-        istatus.innerHTML = "stranger"
-        istatus.style.color = "red"
-        addbtn.innerHTML = "add friend"
-        check = 0
+btn.addEventListener("click", function () {
+    if (num === 0) {
+        h2.innerHTML = "friends"
+        h2.style.color = "green"
+        btn.innerHTML = "remove friend"
+        num = num + 1
+        console.log(num)
+    }else{
+        h2.innerHTML="stranger"
+        h2.style.color = "red"
+        btn.innerHTML = `add friend <i class="ri-user-add-line"></i>`
+        num = 0
     }
-});
-
+})
